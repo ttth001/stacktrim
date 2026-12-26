@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "stacktrim_desk",
+      "front_man": "stacktrim_concierge",
+      "aliases": [
+        "stacktrim_desk",
+        "stacktrim_concierge"
+      ],
+      "url": "stacktrim_desk"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
