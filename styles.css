@@ -160,7 +160,10 @@ h1 {
   --ns-panelbg: #ffffff;
   --ns-msgbg: #f1f5f9;
   --ns-muted: #475569;
+  background: #ffffff;
   color: var(--ns-fg);
+  border-radius: 14px;
+  padding: 16px;
 }
 
 .assistant-panels {
