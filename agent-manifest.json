@@ -1,0 +1,89 @@
+{
+  "brand": "StackTrim Desk",
+  "networks": [
+    {
+      "name": "stacktrim_desk",
+      "front_man": "stacktrim_concierge",
+      "hocon": "./stacktrim_desk.network.json",
+      "description": "Audit overlapping AI & SaaS subscriptions, compute BYOK break-even thresholds, discover vetted open-web alternatives via peer agents, and seal SHA-256 trim plans in your browser.",
+      "tags": [
+        "agentified-website",
+        "finops",
+        "byok",
+        "subscriptions",
+        "privacy-first"
+      ],
+      "sample_queries": [
+        "Audit my current AI subscriptions for overlapping capabilities and show how much I save by trimming redundant seats.",
+        "Compare a $140/month flat AI stack against pay-as-you-go BYOK at 10M input and 2M output tokens per month.",
+        "Ask Pricing Beacon for live low-cost coding model API rates and ask Pinned for vetted open agentic sites that replace paid search tools.",
+        "Commit my trim plan labeled 'Q1 Budget Reset' with a SHA-256 receipt.",
+        "Can you log into my OpenAI account and cancel my credit card billing directly?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://pricing-beacon-hub.github.io",
+    "https://kaushik-srinivasan.github.io"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only the vetted partner origins in allowed_peers (Pricing Beacon and Pinned) after explicit visitor approval on the consent card."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "stacktrim_desk",
+    "front_man": "stacktrim_concierge",
+    "available": false,
+    "reason": "This is a static bundle; peer sites invoke StackTrim directly through its CORS-enabled action bridge."
+  },
+  "theme": {
+    "primary": "#0f766e"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "stacktrim_desk",
+        "front_man": "stacktrim_concierge",
+        "aliases": [
+          "stacktrim_desk",
+          "stacktrim_concierge"
+        ],
+        "url": "stacktrim_desk"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_desk_state",
+      "audit_overlap_catalog",
+      "compute_breakeven",
+      "add_subscription",
+      "deselect_subscription",
+      "update_workload",
+      "commit_trim_plan"
+    ]
+  }
+}

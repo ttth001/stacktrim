@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StackTrim — Open Agentic AI Subscription Audit & BYOK Break-Even Desk</title>
+  <link rel="agent-manifest" href="./agent-manifest.json" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="module" src="./script.js"></script>
+  <script type="module" src="./site.js"></script>
+</head>
+<body>
+  <div class="page-wrap">
+    <header class="hero">
+      <div>
+        <div class="eyebrow">Worldwide Agentic Web · MVP Profile 0.3</div>
+        <h1>StackTrim</h1>
+        <p class="lead">
+          Escape walled-garden AI subscription bloat. Deterministically audit overlapping seats, compute your exact BYOK
+          pay-per-token break-even point, seal SHA-256 savings receipts, and consult vetted peer agentic websites—all
+          inside your browser.
+        </p>
+      </div>
+      <div class="hero-badges">
+        <span class="pill live">Zero-Key Deterministic Workbench</span>
+        <span class="pill">BYOK 3-Agent Network</span>
+        <span class="pill">Callable Peer Bridge (<code>*</code>)</span>
+        <span class="pill" id="stack-version-badge">v1</span>
+      </div>
+    </header>
+
+    <!-- KPI strip -->
+    <section class="kpi-strip" aria-label="Spend summary">
+      <div class="kpi-card">
+        <span class="kpi-label">Current Closed-Stack Spend</span>
+        <strong class="kpi-value rose" id="kpi-current-monthly">$0.00</strong>
+        <span class="kpi-sub" id="kpi-current-annual">$0.00 / yr</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Immediate Overlap Savings</span>
+        <strong class="kpi-value emerald" id="kpi-trim-savings">$0.00</strong>
+        <span class="kpi-sub" id="kpi-trim-annual">$0.00 / yr saved</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Estimated BYOK API Cost</span>
+        <strong class="kpi-value cyan" id="kpi-byok-monthly">$0.00</strong>
+        <span class="kpi-sub" id="kpi-byok-verdict">Verdict</span>
+      </div>
+    </section>
+
+    <!-- Main workbench -->
+    <main class="workbench">
+      <section class="panel" aria-labelledby="stack-heading">
+        <div class="panel-head">
+          <div>
+            <h2 id="stack-heading">1. Active AI &amp; SaaS Subscriptions</h2>
+            <p class="muted">Click any subscription to toggle it in your stack, or load a preset profile. Changes sync live with the agent network.</p>
+          </div>
+          <div class="preset-bar" id="preset-bar">
+            <button type="button" class="btn-chip" data-preset="overloaded-dev">Overloaded Dev ($180)</button>
+            <button type="button" class="btn-chip" data-preset="indie-builder">Indie Builder ($115)</button>
+            <button type="button" class="btn-chip" data-preset="research-creator">Researcher ($90)</button>
+          </div>
+        </div>
+
+        <div id="catalog-grid" class="catalog-grid"></div>
+      </section>
+
+      <div class="two-col">
+        <section class="panel" aria-labelledby="overlap-heading">
+          <h2 id="overlap-heading">2. Capability Overlap &amp; Trim Plan</h2>
+          <p class="muted">Deterministic minimum-cost capability cover identifies seats where you pay twice for the same core features.</p>
+          <div id="overlap-list" class="stack-list"></div>
+          <h3 class="subhead">Recommended Redundant Cuts</h3>
+          <div id="trim-recommendations" class="stack-list"></div>
+        </section>
+
+        <section class="panel" aria-labelledby="byok-heading">
+          <h2 id="byok-heading">3. 12-Month Cashflow &amp; BYOK Workload</h2>
+          <p class="muted">Adjust your real monthly token volume to compare flat subscriptions against pay-per-token open routing.</p>
+
+          <div id="cashflow-chart" class="chart-box"></div>
+
+          <div class="slider-group">
+            <label for="input-mtokens">
+              <span>Monthly Input Volume</span>
+              <strong id="input-mtokens-val">12M tokens/mo</strong>
+            </label>
+            <input id="input-mtokens" type="range" min="0" max="60" step="0.5" value="12" />
+          </div>
+
+          <div class="slider-group">
+            <label for="output-mtokens">
+              <span>Monthly Output Volume</span>
+              <strong id="output-mtokens-val">2.5M tokens/mo</strong>
+            </label>
+            <input id="output-mtokens" type="range" min="0" max="15" step="0.5" value="2.5" />
+          </div>
+
+          <div class="privacy-vault">
+            <label for="private-budget-cap"><strong>Browser-Local Private Monthly Budget Cap (USD)</strong></label>
+            <input id="private-budget-cap" type="number" min="0" max="5000" value="50" />
+            <p id="budget-status-text" class="muted"></p>
+            <p id="privacy-boundary-note" class="privacy-note">
+              Privacy boundary: your budget cap and personal notes stay strictly in browser-local memory and are never transmitted to external partner networks.
+            </p>
+          </div>
+        </section>
+      </div>
+
+      <!-- Commit & Receipt Ledger -->
+      <section class="panel" aria-labelledby="ledger-heading">
+        <div class="panel-head">
+          <div>
+            <h2 id="ledger-heading">4. SHA-256 Sealed Savings Ledger</h2>
+            <p class="muted">Commit your current trim plan here or via the AI assistant (behind an explicit confirmation dialog and version lock).</p>
+          </div>
+          <div class="ledger-actions">
+            <button type="button" id="btn-verify-chain" class="btn-secondary">Verify SHA-256 Chain</button>
+            <button type="button" id="btn-export-receipts" class="btn-secondary">Export Receipts JSON</button>
+          </div>
+        </div>
+
+        <form id="commit-plan-form" class="commit-form">
+          <label for="plan-label-input" class="sr-only">Trim plan label</label>
+          <input id="plan-label-input" type="text" maxlength="80" placeholder="Plan label (e.g. Q1 AI Budget Reset)" />
+          <button type="submit" class="btn-primary">Seal Trim Plan Receipt</button>
+        </form>
+        <p id="commit-error" class="error-text" role="alert"></p>
+        <p id="chain-verify-status" class="verify-text" role="status"></p>
+
+        <div id="receipt-ledger" class="stack-list"></div>
+      </section>
+
+      <!-- Linked Open Agentic Web Peers -->
+      <section class="panel peers-panel" aria-labelledby="peers-heading">
+        <h2 id="peers-heading">5. Connected Open Agentic Web Peers &amp; Public Bridge</h2>
+        <p class="muted">
+          StackTrim composes live across origins after explicit visitor consent cards, and shares 3 read-only deterministic actions
+          (<code>get_desk_state</code>, <code>audit_overlap_catalog</code>, <code>compute_breakeven</code>) with any Open Agentic Website (<code>callerOrigins: ["*"]</code>).
+        </p>
+        <div class="peer-grid">
+          <div class="peer-card">
+            <strong>Pricing Beacon</strong>
+            <p class="muted">Queries 470+ live AI model token prices &amp; SHA-256 verified cloud compute rate cards.</p>
+            <a href="https://pricing-beacon-hub.github.io/" target="_blank" rel="noopener noreferrer">https://pricing-beacon-hub.github.io/</a>
+          </div>
+          <div class="peer-card">
+            <strong>Pinned Agent Index</strong>
+            <p class="muted">Finds vetted, SHA-256 fingerprinted open agentic websites that replace closed paid SaaS apps.</p>
+            <a href="https://kaushik-srinivasan.github.io/pinned/" target="_blank" rel="noopener noreferrer">https://kaushik-srinivasan.github.io/pinned/</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Official Open Agentic Web Runtime Mount -->
+    <section id="assistant" class="assistant panel" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask StackTrim Assistant</h2>
+      <p class="muted">
+        Run the 3-agent browser-native Neuro SAN network (<code>stacktrim_concierge</code>, <code>trim_commit_specialist</code>,
+        <code>open_web_scout</code>) with your own LLM key (Mozilla Otari, OpenRouter, or any CORS-enabled provider).
+      </p>
+      <p class="assistant-note">
+        Your chat messages and the page state the assistant reads are sent to the LLM provider you select below.
+        Every irreversible trim plan and every cross-site peer contact requires your explicit confirmation first.
+      </p>
+      <p id="assistant-status" role="status">
+        Connecting the assistant… If this message stays, the assistant could not load. You can still use the full deterministic workbench above.
+      </p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      StackTrim · Built for the Open Agentic Web Challenge (MVP Profile 0.3) · MIT Open Source ·
+      Network URL: <code>https://ttth001.github.io/stacktrim/stacktrim_desk</code>
+    </footer>
+  </div>
+</body>
+</html>

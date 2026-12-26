@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "stacktrim_desk",
+  "front_man": "stacktrim_concierge",
+  "available": false,
+  "reason": "This is a static bundle; peer sites invoke StackTrim directly through its CORS-enabled action bridge."
+}
